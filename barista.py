@@ -39,12 +39,31 @@ def solve(N: int, K: int, times: List[int]) -> Tuple[int, int]:
             The total number of drinks finished by all the baristas
         """
 
-        # TODO Fill out the helper function
+        total = 0
+        for ti in times:
+            total += t // ti
+        return total
 
-        return 0
+    if K <= N:
+        return K, times[K - 1]
 
+    lo, hi = 1, min(times) * K
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if N + finished_drinks(mid) >= K:
+            hi = mid
+        else:
+            lo = mid + 1
 
-    # TODO: Your code here.
+    T = lo
+    prev = N + finished_drinks(T - 1)
+    need = K - prev
+
+    for i in range(N):
+        if T % times[i] == 0:
+            need -= 1
+            if need == 0:
+                return i + 1, T + times[i]
 
     return 0, 0
 
